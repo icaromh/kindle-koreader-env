@@ -8,7 +8,6 @@
 config/koreader/settings/gota.lua
 config/koreader/settings/telegramdownloader.lua
 config/koreader/settings/opds.lua
-config/zlibrary/zlibrary_credentials.lua
 config/koreader/news/feed_config.lua
 config/koreader/settings.reader.lua
 config/koreader/settings/gestures.lua

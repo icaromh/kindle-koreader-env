@@ -32,7 +32,6 @@ fetch_zip() {
 }
 
 fetch_zip "bookshelf" "https://github.com/AndyHazz/bookshelf.koplugin/releases/download/v6.6.2/bookshelf.koplugin.zip"
-fetch_zip "zlibrary" "https://github.com/ZlibraryKO/zlibrary.koplugin/releases/download/v1.0.65-cbe387c0316fa3a9dba17fb2f1a274ea5091fbfe/zlibrary_plugin_v1.0.65.zip"
 fetch_zip "TelegramDownloader" "https://github.com/Evgeniy-94/TelegramDownloader.koplugin/releases/download/v1.0.4/TelegramDownloader.koplugin-v1.0.4.zip"
 fetch_zip "menu_customizer" "https://github.com/JoeBumm/Koreader-Menu-customizer/releases/download/v2.0.2/menu_customizer.koplugin.zip"
 
@@ -44,9 +43,6 @@ fi
 echo "[2/4] Staging plugins & configs..."
 unzip -q -o "$CACHE_DIR/bookshelf.zip" -d "$STAGE_DIR/tmp_bs"
 mv "$STAGE_DIR/tmp_bs/bookshelf.koplugin" "$STAGE_DIR/plugins/"
-
-unzip -q -o "$CACHE_DIR/zlibrary.zip" -d "$STAGE_DIR/tmp_zl"
-mv "$STAGE_DIR/tmp_zl/plugins/zlibrary.koplugin" "$STAGE_DIR/plugins/"
 
 unzip -q -o "$CACHE_DIR/TelegramDownloader.zip" -d "$STAGE_DIR/tmp_tg"
 TG_DIR=$(find "$STAGE_DIR/tmp_tg" -maxdepth 2 -name "*TelegramDownloader*.koplugin" -type d | head -n 1)
@@ -67,9 +63,6 @@ for f in gota.lua telegramdownloader.lua opds.lua; do
     cp "$ROOT_DIR/config/koreader/settings/$f" "$STAGE_DIR/settings/$f"
   fi
 done
-if [ -f "$ROOT_DIR/config/zlibrary/zlibrary_credentials.lua" ]; then
-  cp "$ROOT_DIR/config/zlibrary/zlibrary_credentials.lua" "$STAGE_DIR/plugins/zlibrary.koplugin/zlibrary_credentials.lua"
-fi
 if [ -f "$ROOT_DIR/config/koreader/news/feed_config.lua" ]; then
   cp "$ROOT_DIR/config/koreader/news/feed_config.lua" "$STAGE_DIR/news/feed_config.lua"
 fi

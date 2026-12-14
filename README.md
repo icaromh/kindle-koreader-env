@@ -10,7 +10,6 @@ Reproducible KOReader setup, plugins, custom one-tap sync (`syncall.koplugin`), 
 | :--- | :--- | :--- |
 | [`bookshelf.koplugin`](https://github.com/AndyHazz/bookshelf.koplugin) | `v6.6.2` | Custom bookshelf home screen, reading streaks, and OPDS/library tabs |
 | [`gota.koplugin`](https://github.com/cristenger/gota.koplugin-for-raindrop) | `v2.3.0` | Raindrop.io bookmarks, collections, notes & highlights |
-| [`zlibrary.koplugin`](https://github.com/ZlibraryKO/zlibrary.koplugin) | `v1.0.65` | Search & download books directly from Z-Library |
 | [`TelegramDownloader.koplugin`](https://github.com/Evgeniy-94/TelegramDownloader.koplugin) | `v1.0.4` | Pull EPUB/PDF files sent to your personal Telegram bot into `/mnt/us/Books` |
 | [`menu_customizer.koplugin`](https://github.com/JoeBumm/Koreader-Menu-customizer) | `v2.0.2` | Hide unused KOReader menu items |
 | `syncall.koplugin` *(included)* | `v1.0.0` | **One-tap & pull-to-refresh sync**: runs TelegramDownloader + OPDS Sync (`OPDSBrowser:checkSyncDownload()`) + Bookshelf refresh with explicit step & summary modals |
@@ -25,15 +24,13 @@ kindle-koreader-env/
 ├── plugins/
 │   └── syncall.koplugin/          # Custom one-tap Telegram + OPDS + Bookshelf refresh plugin
 ├── config/
-│   ├── koreader/
-│   │   ├── settings/
-│   │   │   ├── gota.lua.example
-│   │   │   ├── opds.lua.example
-│   │   │   └── telegramdownloader.lua.example
-│   │   └── news/
-│   │       └── feed_config.lua.example
-│   └── zlibrary/
-│       └── zlibrary_credentials.lua.example
+│   └── koreader/
+│       ├── settings/
+│       │   ├── gota.lua.example
+│       │   ├── opds.lua.example
+│       │   └── telegramdownloader.lua.example
+│       └── news/
+│           └── feed_config.lua.example
 ├── wallpapers/
 │   └── cats_cover.png             # 1272x1696 sleep screen cover (PW12)
 └── scripts/
@@ -63,7 +60,6 @@ Copy the `.example` templates you use and fill in your credentials (real config 
 cp config/koreader/settings/gota.lua.example config/koreader/settings/gota.lua
 cp config/koreader/settings/telegramdownloader.lua.example config/koreader/settings/telegramdownloader.lua
 cp config/koreader/settings/opds.lua.example config/koreader/settings/opds.lua
-cp config/zlibrary/zlibrary_credentials.lua.example config/zlibrary/zlibrary_credentials.lua
 cp config/koreader/news/feed_config.lua.example config/koreader/news/feed_config.lua
 ```
 
