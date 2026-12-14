@@ -1,0 +1,8 @@
+return {
+    ["download_path"] = "gota_articles",
+    ["max_cache_file_bytes"] = 134217728,
+    ["max_cache_memory_bytes"] = 16777216,
+    ["sort_order"] = "-created",
+    ["tls_verify"] = true,
+    ["token"] = "YOUR_RAINDROP_TEST_TOKEN",
+}

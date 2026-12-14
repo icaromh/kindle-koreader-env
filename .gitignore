@@ -1,0 +1,17 @@
+# Secrets & generated configs (never commit real tokens/passwords)
+.env
+*.tar.gz
+.DS_Store
+._*
+
+# Live secret configs (templates are tracked as *.example)
+config/koreader/settings/gota.lua
+config/koreader/settings/telegramdownloader.lua
+config/koreader/settings/opds.lua
+config/zlibrary/zlibrary_credentials.lua
+config/koreader/news/feed_config.lua
+config/koreader/settings.reader.lua
+config/koreader/settings/gestures.lua
+
+# Temporary download cache
+.cache/

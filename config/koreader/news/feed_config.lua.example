@@ -1,0 +1,3 @@
+return {--do NOT change this line
+    -- {"https://hnrss.org/frontpage", limit = 15, download_full_article = true, include_images = false},
+}

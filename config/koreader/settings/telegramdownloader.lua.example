@@ -1,0 +1,6 @@
+return {
+    ["directory"] = "/mnt/us/Books",
+    ["offset"] = 0,
+    ["token"] = "YOUR_TELEGRAM_BOT_TOKEN",
+    ["user_id"] = "YOUR_TELEGRAM_USER_ID",
+}

@@ -1,0 +1,30 @@
+return {
+    ["downloads"] = {},
+    ["pending_syncs"] = {},
+    ["servers"] = {
+        [1] = {
+            ["password"] = "YOUR_OPDS_PASSWORD",
+            ["title"] = "Raindrop",
+            ["url"] = "https://your-opds-server.example.com/opds",
+            ["username"] = "YOUR_OPDS_USERNAME",
+        },
+        [2] = {
+            ["password"] = "YOUR_OPDS_PASSWORD",
+            ["sync"] = true,
+            ["title"] = "Raindrop - Articles",
+            ["url"] = "https://your-opds-server.example.com/opds/articles",
+            ["username"] = "YOUR_OPDS_USERNAME",
+        },
+        [3] = {
+            ["title"] = "Project Gutenberg",
+            ["url"] = "https://m.gutenberg.org/ebooks.opds/?format=opds",
+        },
+        [4] = {
+            ["title"] = "Standard Ebooks",
+            ["url"] = "https://standardebooks.org/feeds/opds",
+        },
+    },
+    ["settings"] = {
+        ["sync_dir"] = "/mnt/us/articles",
+    },
+}
