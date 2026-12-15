@@ -51,6 +51,12 @@ kindle-koreader-env/
 
 ---
 
+## Automated Agent Skill
+
+This repo includes a project-local Agent Skill at [`.agents/skills/kindle-koreader-setup/SKILL.md`](.agents/skills/kindle-koreader-setup/SKILL.md). When you open this repository in an AI coding agent, the agent can automatically follow it to detect your Kindle (USB or Jobman SSH), prompt for missing credentials, validate tokens, and run `scripts/install.sh`.
+
+---
+
 ## Quick Setup & Deploy
 
 ### 1. Fill in Your Secret Configs (Gitignored)
