@@ -101,7 +101,7 @@ local function executeBothSyncs(after_cb)
     end
 
     UIManager:scheduleIn(0.4, function()
-        showToast(_("2/2 Syncing Raindrop Articles (OPDS)…"), 1.5)
+        showToast(_("2/2 Syncing OPDS Articles…"), 1.5)
         local ok_opds, err_opds = pcall(runOPDSSync)
         if not ok_opds then
             logger.err("[syncall] OPDS sync error:", err_opds)
@@ -117,7 +117,7 @@ local function executeBothSyncs(after_cb)
             local opds_status = articles_diff > 0 and string.format("+%d new", articles_diff) or "up to date"
 
             UIManager:scheduleIn(0.4, function()
-                showToast(string.format("Sync Complete\n• Telegram (/Books): %s\n• Raindrop Articles: %s", tg_status, opds_status), 4)
+                showToast(string.format("Sync Complete\n• Telegram (/Books): %s\n• OPDS Articles: %s", tg_status, opds_status), 4)
             end)
         end)
     end)

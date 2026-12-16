@@ -1,3 +1,12 @@
+-- Copy to config/koreader/settings/opds.lua (gitignored) and customize your OPDS catalogs.
+--
+-- Option A (Raindrop OPDS): Deploy https://github.com/icaromh/raindrop-opds-worker
+--   (e.g. on Cloudflare Workers) and replace https://your-opds-server.example.com
+--   plus YOUR_OPDS_USERNAME / YOUR_OPDS_PASSWORD with your worker URL and Basic Auth secrets.
+-- Option B (Other OPDS 1.2 servers): Replace or add entries for Calibre, Calibre-Web,
+--   Kavita, Komga, FreshRSS, or public feeds. Omit "username" and "password" for
+--   unauthenticated catalogs. Set ["sync"] = true on the feed(s) you want syncall.koplugin
+--   and KOReader OPDS Sync to download into ["settings"]["sync_dir"].
 return {
     ["downloads"] = {},
     ["pending_syncs"] = {},

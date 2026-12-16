@@ -13,7 +13,7 @@ Reproducible KOReader setup, plugins, custom one-tap sync (`syncall.koplugin`), 
 | [`TelegramDownloader.koplugin`](https://github.com/Evgeniy-94/TelegramDownloader.koplugin) | `v1.0.4` | Pull EPUB/PDF files sent to your personal Telegram bot into `/mnt/us/Books` |
 | [`menu_customizer.koplugin`](https://github.com/JoeBumm/Koreader-Menu-customizer) | `v2.0.2` | Hide unused KOReader menu items |
 | `syncall.koplugin` *(included)* | `v1.0.0` | **One-tap & pull-to-refresh sync**: runs TelegramDownloader + OPDS Sync (`OPDSBrowser:checkSyncDownload()`) + Bookshelf refresh with explicit step & summary modals |
-| Built-in (`opds`, `newsdownloader`, `calibre`) | KOReader `v2026.07.2` | OPDS catalogs (e.g. Raindrop OPDS sync), RSS news, Calibre wireless transfer |
+| Built-in (`opds`, `newsdownloader`, `calibre`) | KOReader `v2026.07.2` | OPDS catalogs (e.g. [`raindrop-opds-worker`](https://github.com/icaromh/raindrop-opds-worker) or any OPDS 1.2 server), RSS news, Calibre wireless transfer |
 
 ---
 
@@ -59,7 +59,7 @@ This repo includes a project-local Agent Skill at [`.agents/skills/kindle-koread
 
 ## Quick Setup & Deploy
 
-### 1. Fill in Your Secret Configs (Gitignored)
+### 1. Set Up Services & Fill in Your Secret Configs (Gitignored)
 Copy the `.example` templates you use and fill in your credentials (real config files are ignored by `.gitignore` so secrets are never committed):
 
 ```bash
@@ -68,6 +68,12 @@ cp config/koreader/settings/telegramdownloader.lua.example config/koreader/setti
 cp config/koreader/settings/opds.lua.example config/koreader/settings/opds.lua
 cp config/koreader/news/feed_config.lua.example config/koreader/news/feed_config.lua
 ```
+
+- **Telegram Bot (`telegramdownloader.lua`):** Create a bot with `@BotFather` (`/newbot`), get your numeric ID from `@userinfobot`, send `/start` to your bot, and add `token` + `user_id` to `telegramdownloader.lua`.
+- **Raindrop.io Bookmarks (`gota.lua`):** Create a personal **Test Token** at `https://app.raindrop.io/settings/integrations` and set `token` in `gota.lua`.
+- **Raindrop OPDS Sync (`opds.lua`, optional):** Deploy the companion [`raindrop-opds-worker`](https://github.com/icaromh/raindrop-opds-worker) publicly on **Cloudflare Workers** (or another compatible host) with your Raindrop token + Basic Auth credentials, then put your worker's `/opds` and `/opds/articles` URLs and credentials into `opds.lua`.
+- **Other OPDS 1.2 Servers (`opds.lua`, optional):** You can skip `raindrop-opds-worker` and point `opds.lua` (or add feeds in KOReader's **OPDS Catalog** UI) to any OPDS 1.2 server such as Calibre, Calibre-Web, Kavita, Komga, FreshRSS, or public catalogs (omit `username`/`password` when no auth is needed). Set `["sync"] = true` on any feed you want `syncall.koplugin` to pull into `["settings"]["sync_dir"]`.
+- **Z-Library *(optional, manual)*:** `zlibrary.koplugin` is not bundled or installed by `install.sh`; if you want it, download [`ZlibraryKO/zlibrary.koplugin`](https://github.com/ZlibraryKO/zlibrary.koplugin) manually into `/mnt/us/koreader/plugins/`.
 
 ### 2. Deploy to Kindle
 - **Via Jobman Wi-Fi SSH** *(recommended for MTP Kindles like Paperwhite 12th Gen)*:
